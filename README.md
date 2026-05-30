@@ -1,5 +1,6 @@
 # Health Prediction Application
 
+<<<<<<< HEAD
 ## Project Overview
 
 This project is a Health Prediction Application developed as part of a Junior AI/ML Developer technical assessment.
@@ -165,4 +166,40 @@ One challenge during development was ensuring that patient data was entered corr
 
 ## Author
 
+=======
+## Overview
+This project is a Health Prediction Application developed using Python Flask, SQLite, and Machine Learning.
+
+The application allows users to:
+- Add patient records
+- View patient records
+- Edit patient records
+- Delete patient records
+- Predict possible health conditions based on blood test results
+
+## Technologies Used
+- Python
+- Flask
+- SQLite
+- HTML/CSS
+- Bootstrap
+- Scikit-learn
+
+## Features
+- CRUD Operations
+- Data Validation
+- Machine Learning Prediction
+- Responsive User Interface
+- Persistent Database Storage
+
+## How to Run
+
+### Install Dependencies
+pip install -r requirements.txt
+
+### Run Application
+python app.py
+
+## Author
+>>>>>>> 6ee80e8b73787e038d2e2caaa4fdf872e2ca3422
 Vaishnavi Sultanpur
