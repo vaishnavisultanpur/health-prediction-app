@@ -1,77 +1,66 @@
 # Health Prediction Application
 
-<<<<<<< HEAD
 ## Project Overview
 
-This project is a Health Prediction Application developed as part of a Junior AI/ML Developer technical assessment.
+The Health Prediction Application is a web-based application developed using Flask, SQLite, Machine Learning, and AI integration. The application allows users to manage patient health records, predict health conditions based on medical parameters, and generate AI-powered health remarks.
 
-The application allows users to manage patient records and predict potential health risks using a Machine Learning model built with Scikit-learn. Users can create, view, update, and delete patient records while receiving AI-generated health remarks based on blood test results.
+This project demonstrates CRUD (Create, Read, Update, Delete) operations, Machine Learning integration, API integration, form validation, and database management.
 
 ---
 
 ## Features
 
-### CRUD Operations
+### Patient Management
 
-* Create new patient records
+* Add new patient records
 * View patient records
-* Update existing patient information
+* Update patient information
 * Delete patient records
 
-### Patient Information
+### Health Prediction
 
-The application collects:
+* Predict health conditions using a Random Forest Machine Learning model
+* Uses Glucose, Haemoglobin, and Cholesterol values as input
 
-* Full Name
-* Date of Birth
-* Email Address
-* Glucose Level
-* Haemoglobin Level
-* Cholesterol Level
-* AI-Generated Health Remarks
+### AI-Generated Health Remarks
 
-### Data Validation
+* Generates human-readable health summaries
+* Uses GroqCloud API for AI-powered recommendations
 
-* Valid email format validation
-* Date of birth cannot be a future date
-* Blood test values must be numeric
-* Required field validation
+### Validation
 
-### Machine Learning Prediction
-
-The application uses a Scikit-learn machine learning model to analyze patient blood test values and predict potential health risks.
-
-### Persistent Storage
-
-Patient records are stored in a database to ensure data persistence.
+* Email format validation
+* Date of birth validation
+* Numeric field validation
+* Error handling for invalid user inputs
 
 ---
 
-## Technology Stack
+## Technologies Used
 
 ### Backend
 
 * Python
 * Flask
 
-### Frontend
-
-* HTML
-* CSS
-* Bootstrap
-
 ### Database
 
 * SQLite
 
+### Frontend
+
+* HTML
+* CSS
+* Bootstrap 5
+
 ### Machine Learning
 
 * Scikit-learn
+* Random Forest Classifier
 
-### Version Control
+### AI Integration
 
-* Git
-* GitHub
+* GroqCloud API
 
 ---
 
@@ -79,40 +68,39 @@ Patient records are stored in a database to ensure data persistence.
 
 health-prediction-app/
 
+│
+
 ├── app.py
 
 ├── model.py
 
 ├── train_model.py
 
-├── requirements.txt
+├── health_model.pkl
 
-├── README.md
+├── database.db
 
-├── models/
-
-├── static/
+│
 
 ├── templates/
 
-├── instance/
+│   ├── index.html
 
-└── .gitignore
+│   ├── add_patient.html
 
----
+│   └── edit_patient.html
 
-## Machine Learning Workflow
+│
 
-1. Patient enters blood test values.
-2. Application validates user input.
-3. The trained Scikit-learn model receives:
+├── static/
 
-   * Glucose
-   * Haemoglobin
-   * Cholesterol
-4. Model predicts potential health risk.
-5. Prediction result is displayed in the Remarks field.
-6. Patient data is stored in the database.
+│   └── style.css
+
+│
+
+├── requirements.txt
+
+└── README.md
 
 ---
 
@@ -128,41 +116,134 @@ cd health-prediction-app
 
 python -m venv venv
 
-### Activate Environment
+### Activate Virtual Environment
 
 Windows:
 
 venv\Scripts\activate
 
+Mac/Linux:
+
+source venv/bin/activate
+
 ### Install Dependencies
 
 pip install -r requirements.txt
 
-### Run Application
+---
+
+## Run Application
 
 python app.py
 
-Open your browser and visit:
+Open browser:
 
 http://127.0.0.1:5000
 
 ---
 
-## Future Improvements
+## Machine Learning Model
 
-* Integration with external healthcare APIs
-* Enhanced machine learning models
-* User authentication and authorization
-* Advanced analytics dashboard
-* Cloud deployment support
+The application uses a Random Forest Classifier trained on healthcare-related data.
+
+Input Features:
+
+* Glucose
+* Haemoglobin
+* Cholesterol
+
+Output:
+
+* Health prediction result
+
+### Why Random Forest?
+
+* Good prediction accuracy
+* Handles structured healthcare data effectively
+* Reduces overfitting
+* Easy to train and deploy
 
 ---
 
-## Challenges Faced
+## AI Integration
 
-One challenge during development was ensuring that patient data was entered correctly before being processed by the machine learning model. Input validation was implemented to prevent invalid values and improve prediction reliability.
+The application integrates with GroqCloud API to generate health remarks.
+
+Workflow:
+
+1. User enters patient data
+2. Application collects health parameters
+3. Data is sent to GroqCloud API
+4. AI analyzes values
+5. AI-generated remarks are returned
+6. Remarks are stored and displayed
+
+### Why GroqCloud?
+
+* Fast AI responses
+* Easy API integration
+* Access to powerful language models
+* Well-documented API
+* Improves user experience
+
+---
+
+## CRUD Operations
+
+### Create
+
+Add a new patient record.
+
+### Read
+
+View all patient records.
+
+### Update
+
+Modify existing patient information.
+
+### Delete
+
+Remove patient records from the database.
+
+---
+
+## Validation Rules
+
+### Email Validation
+
+Only valid email formats are accepted.
+
+### Date Validation
+
+Invalid dates and future dates are rejected.
+
+### Numeric Validation
+
+Glucose, Haemoglobin, and Cholesterol must contain numeric values.
+
+---
+
+## Future Improvements
+
+* User authentication
+* Role-based access control
+* Dashboard analytics
+* Advanced disease prediction
+* Cloud database integration
+* Medical report export functionality
 
 ---
 
 ## Author
+
 Vaishnavi Sultanpur
+
+Junior AI/ML Developer Project Submission
+
+---
+
+## License
+
+This project is developed for educational and assessment purposes.
+

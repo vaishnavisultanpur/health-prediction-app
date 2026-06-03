@@ -1,7 +1,13 @@
-import joblib
+from flask_sqlalchemy import SQLAlchemy
 
-model = joblib.load('models/health_model.pkl')
+db = SQLAlchemy()
 
-def predict_health(glucose, haemoglobin, cholesterol):
-    prediction = model.predict([[glucose, haemoglobin, cholesterol]])
-    return prediction[0]
+class Patient(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    full_name = db.Column(db.String(100))
+    dob = db.Column(db.String(20))
+    email = db.Column(db.String(100))
+    glucose = db.Column(db.Float)
+    haemoglobin = db.Column(db.Float)
+    cholesterol = db.Column(db.Float)
+    remarks = db.Column(db.Text)   # ← single column, stores Gemini response
