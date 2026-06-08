@@ -11,21 +11,27 @@ client = Groq(
 def generate_remark(prediction, glucose, haemoglobin, cholesterol):
 
     prompt = f"""
-    ML Prediction: {prediction}
+ML Prediction: {prediction}
 
-    Patient blood test results:
-    - Glucose: {glucose} mg/dL
-    - Haemoglobin: {haemoglobin} g/dL
-    - Cholesterol: {cholesterol} mg/dL
+Patient blood test results:
+- Glucose: {glucose} mg/dL
+- Haemoglobin: {haemoglobin} g/dL
+- Cholesterol: {cholesterol} mg/dL
 
-    Explain the ML prediction in simple language and mention possible health risks.
-    """
+Give only a short medical observation in maximum 2 sentences.
+Do not use headings, bullet points, markdown, or formatting.
+Mention any health risk briefly if values are abnormal.
+"""
 
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=100
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        max_tokens=60
     )
 
     return response.choices[0].message.content
-
