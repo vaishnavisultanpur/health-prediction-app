@@ -2,9 +2,18 @@
 
 ## Project Overview
 
-The Health Prediction Application is a web-based application developed using Flask, SQLite, Machine Learning, and AI integration. The application allows users to manage patient health records, predict health conditions based on medical parameters, and generate AI-powered health remarks.
+The Health Prediction Application is a web-based healthcare management system developed using Flask, SQLite, Machine Learning, and Generative AI.
 
-This project demonstrates CRUD (Create, Read, Update, Delete) operations, Machine Learning integration, API integration, form validation, and database management.
+The application allows users to:
+
+* Create patient records
+* View patient records
+* Update patient records
+* Delete patient records
+* Predict a patient's health condition using a Machine Learning model
+* Generate AI-powered medical observations based on the prediction
+
+This project demonstrates CRUD operations, database management, Machine Learning integration, API integration, and server-side validation.
 
 ---
 
@@ -13,26 +22,35 @@ This project demonstrates CRUD (Create, Read, Update, Delete) operations, Machin
 ### Patient Management
 
 * Add new patient records
-* View patient records
-* Update patient information
+* View all patient records
+* Update existing patient information
 * Delete patient records
 
-### Health Prediction
+### Machine Learning Prediction
 
-* Predict health conditions using a Random Forest Machine Learning model
-* Uses Glucose, Haemoglobin, and Cholesterol values as input
+* Uses a trained Random Forest Classifier
+* Accepts:
 
-### AI-Generated Health Remarks
+  * Glucose
+  * Haemoglobin
+  * Cholesterol
+* Predicts the patient's health condition
 
-* Generates human-readable health summaries
-* Uses GroqCloud API for AI-powered recommendations
+### AI-Generated Medical Remarks
 
-### Validation
+* Uses the Groq API with the Llama 3.3 model
+* Receives:
 
-* Email format validation
+  * ML prediction
+  * Blood test values
+* Generates a short human-readable medical observation
+
+### Input Validation
+
+* Email validation
 * Date of birth validation
-* Numeric field validation
-* Error handling for invalid user inputs
+* Numeric value validation
+* Error handling for invalid inputs
 
 ---
 
@@ -42,6 +60,7 @@ This project demonstrates CRUD (Create, Read, Update, Delete) operations, Machin
 
 * Python
 * Flask
+* Flask-SQLAlchemy
 
 ### Database
 
@@ -57,134 +76,209 @@ This project demonstrates CRUD (Create, Read, Update, Delete) operations, Machin
 
 * Scikit-learn
 * Random Forest Classifier
+* Joblib
 
 ### AI Integration
 
-* GroqCloud API
+* Groq API
+* Llama 3.3 70B Versatile
 
 ---
 
 ## Project Structure
 
+```text
 health-prediction-app/
-
 │
-
-├── app.py
-
-├── model.py
-
-├── train_model.py
-
-├── health_model.pkl
-
-├── database.db
-
+├── __pycache__/
+├── instance/
+│   └── database.db
 │
-
-├── templates/
-
-│   ├── index.html
-
-│   ├── add_patient.html
-
-│   └── edit_patient.html
-
+├── models/
+│   └── health_model.pkl
 │
-
 ├── static/
-
 │   └── style.css
-
 │
-
+├── templates/
+│   ├── add_patient.html
+│   ├── edit_patient.html
+│   └── index.html
+│
+├── venv/
+├── .env
+├── .gitignore
+├── ai_service.py
+├── app.py
+├── ml_model.py
+├── model.py
+├── README.md
 ├── requirements.txt
-
-└── README.md
+└── train_model.py
+```
 
 ---
 
 ## Installation
 
-### Clone Repository
+### 1. Clone the Repository
 
+```bash
 git clone https://github.com/vaishnavisultanpur/health-prediction-app.git
 
 cd health-prediction-app
+```
 
-### Create Virtual Environment
+### 2. Create Virtual Environment
 
+```bash
 python -m venv venv
+```
 
-### Activate Virtual Environment
+### 3. Activate Virtual Environment
 
-Windows:
+#### Windows
 
+```bash
 venv\Scripts\activate
+```
 
-Mac/Linux:
+#### Linux / Mac
 
+```bash
 source venv/bin/activate
+```
 
-### Install Dependencies
+### 4. Install Dependencies
 
+```bash
 pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Create a file named:
+
+```text
+.env
+```
+
+Add your Groq API key:
+
+```text
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+### 6. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser:
+
+```
+http://127.0.0.1:5000
+```
 
 ---
 
-## Run Application
+## Application Workflow
 
-python app.py
+### Step 1
 
-Open browser:
+The user enters:
 
-http://127.0.0.1:5000
+* Full Name
+* Date of Birth
+* Email
+* Glucose
+* Haemoglobin
+* Cholesterol
+
+### Step 2
+
+The application validates:
+
+* Email format
+* Date of birth
+* Numeric health values
+
+### Step 3
+
+The validated health parameters are passed to the trained Random Forest Machine Learning model.
+
+### Step 4
+
+The ML model predicts the patient's health condition.
+
+### Step 5
+
+The ML prediction and patient health values are sent to the Groq AI model.
+
+### Step 6
+
+The AI generates a short medical observation based on the ML prediction.
+
+### Step 7
+
+The complete patient record, prediction, and AI remark are stored in the SQLite database.
 
 ---
 
 ## Machine Learning Model
 
-The application uses a Random Forest Classifier trained on healthcare-related data.
+### Algorithm Used
 
-Input Features:
+Random Forest Classifier
+
+### Input Features
 
 * Glucose
 * Haemoglobin
 * Cholesterol
 
-Output:
+### Output
 
-* Health prediction result
+Predicted health condition.
 
 ### Why Random Forest?
 
 * Good prediction accuracy
 * Handles structured healthcare data effectively
-* Reduces overfitting
+* Resistant to overfitting
 * Easy to train and deploy
 
 ---
 
 ## AI Integration
 
-The application integrates with GroqCloud API to generate health remarks.
+The project integrates the Groq API to generate natural language medical observations.
 
-Workflow:
+### AI Input
 
-1. User enters patient data
-2. Application collects health parameters
-3. Data is sent to GroqCloud API
-4. AI analyzes values
-5. AI-generated remarks are returned
-6. Remarks are stored and displayed
+* Machine Learning prediction
+* Glucose value
+* Haemoglobin value
+* Cholesterol value
 
-### Why GroqCloud?
+### AI Output
 
-* Fast AI responses
-* Easy API integration
-* Access to powerful language models
-* Well-documented API
-* Improves user experience
+A short human-readable health remark.
+
+### Example
+
+**ML Prediction:**
+
+```
+Critical
+```
+
+**AI Remark:**
+
+```
+The ML model predicts a high health risk due to abnormal blood values. Medical evaluation is recommended.
+```
 
 ---
 
@@ -194,17 +288,31 @@ Workflow:
 
 Add a new patient record.
 
+The application:
+
+* Validates input
+* Performs ML prediction
+* Generates AI remark
+* Stores data in SQLite
+
 ### Read
 
-View all patient records.
+Display all patient records stored in the database.
 
 ### Update
 
 Modify existing patient information.
 
+The application recalculates:
+
+* ML prediction
+* AI-generated remark
+
+Then updates the database record.
+
 ### Delete
 
-Remove patient records from the database.
+Remove a patient record from the database.
 
 ---
 
@@ -214,13 +322,47 @@ Remove patient records from the database.
 
 Only valid email formats are accepted.
 
+Example:
+
+```
+user@example.com
+```
+
+---
+
 ### Date Validation
 
-Invalid dates and future dates are rejected.
+* Date of birth cannot be empty.
+* Future dates are not allowed.
+* Invalid calendar dates are rejected.
+
+---
 
 ### Numeric Validation
 
-Glucose, Haemoglobin, and Cholesterol must contain numeric values.
+The following fields must contain numeric values:
+
+* Glucose
+* Haemoglobin
+* Cholesterol
+
+---
+
+## Database
+
+The application uses SQLite with SQLAlchemy ORM.
+
+Patient fields:
+
+* ID
+* Full Name
+* Date of Birth
+* Email
+* Glucose
+* Haemoglobin
+* Cholesterol
+* Prediction
+* Remarks
 
 ---
 
@@ -230,14 +372,15 @@ Glucose, Haemoglobin, and Cholesterol must contain numeric values.
 * Role-based access control
 * Dashboard analytics
 * Advanced disease prediction
-* Cloud database integration
-* Medical report export functionality
+* Cloud database support
+* PDF medical report generation
+* REST API support
 
 ---
 
 ## Author
 
-Vaishnavi Sultanpur
+**Vaishnavi Sultanpur**
 
 Junior AI/ML Developer Project Submission
 
@@ -245,5 +388,6 @@ Junior AI/ML Developer Project Submission
 
 ## License
 
-This project is developed for educational and assessment purposes.
+This project is developed for educational and assessment purposes only.
+
 
