@@ -1,5 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
 
+
 db = SQLAlchemy()
 
 class Patient(db.Model):
@@ -10,4 +11,5 @@ class Patient(db.Model):
     glucose = db.Column(db.Float)
     haemoglobin = db.Column(db.Float)
     cholesterol = db.Column(db.Float)
+    prediction = db.Column(db.String(50))
     remarks = db.Column(db.Text)   # ← single column, stores Gemini response

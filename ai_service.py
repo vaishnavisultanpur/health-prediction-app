@@ -1,17 +1,24 @@
+import os
+from dotenv import load_dotenv
 from groq import Groq
 
-client = Groq(api_key="YOUR_GROQ_API_KEY")
+load_dotenv()
 
-def generate_remark(glucose, haemoglobin, cholesterol):
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
+
+def generate_remark(prediction, glucose, haemoglobin, cholesterol):
 
     prompt = f"""
+    ML Prediction: {prediction}
+
     Patient blood test results:
     - Glucose: {glucose} mg/dL
     - Haemoglobin: {haemoglobin} g/dL
     - Cholesterol: {cholesterol} mg/dL
 
-    Give a short medical observation in 2 sentences.
-    Mention any health risks if values are abnormal.
+    Explain the ML prediction in simple language and mention possible health risks.
     """
 
     response = client.chat.completions.create(
@@ -21,3 +28,4 @@ def generate_remark(glucose, haemoglobin, cholesterol):
     )
 
     return response.choices[0].message.content
+

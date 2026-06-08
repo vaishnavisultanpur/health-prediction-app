@@ -1,6 +1,6 @@
+from ml_model import predict_health
 from ai_service import generate_remark
 from flask import Flask, render_template, request, redirect
-from flask_sqlalchemy import SQLAlchemy
 from model import db, Patient
 from datetime import datetime, date
 import re
@@ -14,21 +14,23 @@ db.init_app(app)
 with app.app_context():
     db.create_all()
 
+
 @app.route('/')
 def index():
     patients = Patient.query.all()
     return render_template('index.html', patients=patients)
+
 
 @app.route('/add', methods=['GET', 'POST'])
 def add_patient():
     if request.method == 'POST':
 
         full_name = request.form['full_name']
-        dob       = request.form['dob']
-        email     = request.form['email']
-        glucose      = request.form['glucose']
-        haemoglobin  = request.form['haemoglobin']
-        cholesterol  = request.form['cholesterol']
+        dob = request.form['dob']
+        email = request.form['email']
+        glucose = request.form['glucose']
+        haemoglobin = request.form['haemoglobin']
+        cholesterol = request.form['cholesterol']
 
         error = None
 
@@ -50,7 +52,7 @@ def add_patient():
         # Numeric validation
         if not error:
             try:
-                glucose     = float(glucose)
+                glucose = float(glucose)
                 haemoglobin = float(haemoglobin)
                 cholesterol = float(cholesterol)
             except ValueError:
@@ -59,6 +61,22 @@ def add_patient():
         if error:
             return render_template('add_patient.html', error=error)
 
+        # ML Prediction
+        prediction = predict_health(
+            glucose,
+            haemoglobin,
+            cholesterol
+        )
+
+        # AI Remark
+        remark = generate_remark(
+            prediction,
+            glucose,
+            haemoglobin,
+            cholesterol
+        )
+
+        # Save to Database
         patient = Patient(
             full_name=full_name,
             dob=dob,
@@ -66,10 +84,13 @@ def add_patient():
             glucose=glucose,
             haemoglobin=haemoglobin,
             cholesterol=cholesterol,
-            remarks=generate_remark(glucose, haemoglobin, cholesterol)
+            prediction=prediction,
+            remarks=remark
         )
+
         db.session.add(patient)
         db.session.commit()
+
         return redirect('/')
 
     return render_template('add_patient.html')
@@ -90,7 +111,7 @@ def edit_patient(id):
     if request.method == 'POST':
 
         email = request.form['email']
-        dob   = request.form['dob']
+        dob = request.form['dob']
         error = None
 
         # Email validation
@@ -107,18 +128,36 @@ def edit_patient(id):
                 error = "Invalid date of birth — this date does not exist in the calendar."
 
         if error:
-            return render_template('edit_patient.html', patient=patient, error=error)
+            return render_template(
+                'edit_patient.html',
+                patient=patient,
+                error=error
+            )
 
-        patient.full_name   = request.form['full_name']
-        patient.dob         = dob
-        patient.email       = email
-        patient.glucose     = float(request.form['glucose'])
+        patient.full_name = request.form['full_name']
+        patient.dob = dob
+        patient.email = email
+        patient.glucose = float(request.form['glucose'])
         patient.haemoglobin = float(request.form['haemoglobin'])
         patient.cholesterol = float(request.form['cholesterol'])
-        patient.remarks     = generate_remark(
-            patient.glucose, patient.haemoglobin, patient.cholesterol
+
+        # ML Prediction
+        patient.prediction = predict_health(
+            patient.glucose,
+            patient.haemoglobin,
+            patient.cholesterol
         )
+
+        # AI Remark
+        patient.remarks = generate_remark(
+            patient.prediction,
+            patient.glucose,
+            patient.haemoglobin,
+            patient.cholesterol
+        )
+
         db.session.commit()
+
         return redirect('/')
 
     return render_template('edit_patient.html', patient=patient)

@@ -1,5 +1,4 @@
 venv/
 __pycache__/
-database.db
 .env
-*.pyc
+instance/database.db
